@@ -1,10 +1,12 @@
 import 'package:another_flutter_splash_screen/another_flutter_splash_screen.dart';
+import 'package:bank/main.dart';
+import 'package:bank/service/user_service.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SplashUi extends StatefulWidget {
-  const new({super.key});
+  const SplashUi({super.key});
 
   @override
   State<SplashUi> createState() => _SplashUiState();
@@ -16,7 +18,9 @@ class _SplashUiState extends State<SplashUi>
 
   @override
   void initState() {
+    _loadData();
     super.initState();
+
     _controller = AnimationController(vsync: this);
   }
 
@@ -24,6 +28,10 @@ class _SplashUiState extends State<SplashUi>
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadData() async {
+    await getIt<UserService>().getProfile();
   }
 
   @override
@@ -37,7 +45,7 @@ class _SplashUiState extends State<SplashUi>
           child: Image.asset("assets/dart_bird.png"),
         ),
         asyncNavigationCallback: () async {
-          await Future.delayed(const Duration(seconds: 3));
+          await Future.delayed(const Duration(seconds: 2));
           if (context.mounted) {
             context.goNamed('bottom_navigation');
           }

@@ -28,7 +28,6 @@ class AuthInterceptor extends Interceptor {
     Response<dynamic> response,
     ResponseInterceptorHandler handler,
   ) {
-    print("Test interceptor response");
     handler.next(response);
   }
 
@@ -52,7 +51,7 @@ class AuthInterceptor extends Interceptor {
       _refreshingToken = null;
 
       if (newAccessToken == null) {
-        await tokenStorage.clear();
+        await tokenStorage.deleteToken();
         return handler.next(err);
       }
 
@@ -80,9 +79,11 @@ class AuthInterceptor extends Interceptor {
 
     final response = await client.post(
       '/token/refresh',
-      data: {'refreshToken': refreshToken},
+      data: {'refresh_token': refreshToken},
       options: Options(headers: {'Authorization': null}),
     );
+
+    print(refreshToken);
 
     final newAccessToken = response.data['accessToken'];
     final newRefreshToken = response.data['refreshToken'];

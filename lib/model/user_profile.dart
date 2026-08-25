@@ -8,6 +8,7 @@ abstract class UserProfile with _$UserProfile {
   const factory UserProfile({
     required String fullName,
     required String email,
+    required int balance,
     String? accountNumber,
     // required String address,
   }) = _UserProfile;

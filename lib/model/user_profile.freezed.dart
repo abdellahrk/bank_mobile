@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserProfile {
 
- String get fullName; String get email; String? get accountNumber;
+ String get fullName; String get email; int get balance; String? get accountNumber;
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,16 @@ $UserProfileCopyWith<UserProfile> get copyWith => _$UserProfileCopyWithImpl<User
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fullName,email,accountNumber);
+int get hashCode => Object.hash(runtimeType,fullName,email,balance,accountNumber);
 
 @override
 String toString() {
-  return 'UserProfile(fullName: $fullName, email: $email, accountNumber: $accountNumber)';
+  return 'UserProfile(fullName: $fullName, email: $email, balance: $balance, accountNumber: $accountNumber)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $UserProfileCopyWith<$Res>  {
   factory $UserProfileCopyWith(UserProfile value, $Res Function(UserProfile) _then) = _$UserProfileCopyWithImpl;
 @useResult
 $Res call({
- String fullName, String email, String? accountNumber
+ String fullName, String email, int balance, String? accountNumber
 });
 
 
@@ -66,11 +66,12 @@ class _$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? fullName = null,Object? email = null,Object? accountNumber = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? fullName = null,Object? email = null,Object? balance = null,Object? accountNumber = freezed,}) {
   return _then(UserProfile(
 fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,accountNumber: freezed == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
+as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as int,accountNumber: freezed == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -156,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String fullName,  String email,  String? accountNumber)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String fullName,  String email,  int balance,  String? accountNumber)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.fullName,_that.email,_that.accountNumber);case _:
+return $default(_that.fullName,_that.email,_that.balance,_that.accountNumber);case _:
   return orElse();
 
 }
@@ -177,10 +178,10 @@ return $default(_that.fullName,_that.email,_that.accountNumber);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String fullName,  String email,  String? accountNumber)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String fullName,  String email,  int balance,  String? accountNumber)  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile():
-return $default(_that.fullName,_that.email,_that.accountNumber);case _:
+return $default(_that.fullName,_that.email,_that.balance,_that.accountNumber);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +198,10 @@ return $default(_that.fullName,_that.email,_that.accountNumber);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String fullName,  String email,  String? accountNumber)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String fullName,  String email,  int balance,  String? accountNumber)?  $default,) {final _that = this;
 switch (_that) {
 case _UserProfile() when $default != null:
-return $default(_that.fullName,_that.email,_that.accountNumber);case _:
+return $default(_that.fullName,_that.email,_that.balance,_that.accountNumber);case _:
   return null;
 
 }
@@ -212,11 +213,12 @@ return $default(_that.fullName,_that.email,_that.accountNumber);case _:
 @JsonSerializable()
 
 class _UserProfile implements UserProfile {
-  const _UserProfile({required this.fullName, required this.email, this.accountNumber});
+  const _UserProfile({required this.fullName, required this.email, required this.balance, this.accountNumber});
   factory _UserProfile.fromJson(Map<String, dynamic> json) => _$UserProfileFromJson(json);
 
 @override final  String fullName;
 @override final  String email;
+@override final  int balance;
 @override final  String? accountNumber;
 
 /// Create a copy of UserProfile
@@ -232,16 +234,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserProfile&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.email, email) || other.email == email)&&(identical(other.balance, balance) || other.balance == balance)&&(identical(other.accountNumber, accountNumber) || other.accountNumber == accountNumber));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fullName,email,accountNumber);
+int get hashCode => Object.hash(runtimeType,fullName,email,balance,accountNumber);
 
 @override
 String toString() {
-  return 'UserProfile(fullName: $fullName, email: $email, accountNumber: $accountNumber)';
+  return 'UserProfile(fullName: $fullName, email: $email, balance: $balance, accountNumber: $accountNumber)';
 }
 
 
@@ -252,7 +254,7 @@ abstract mixin class _$UserProfileCopyWith<$Res> implements $UserProfileCopyWith
   factory _$UserProfileCopyWith(_UserProfile value, $Res Function(_UserProfile) _then) = __$UserProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String fullName, String email, String? accountNumber
+ String fullName, String email, int balance, String? accountNumber
 });
 
 
@@ -269,11 +271,12 @@ class __$UserProfileCopyWithImpl<$Res>
 
 /// Create a copy of UserProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? fullName = null,Object? email = null,Object? accountNumber = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? fullName = null,Object? email = null,Object? balance = null,Object? accountNumber = freezed,}) {
   return _then(_UserProfile(
 fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,accountNumber: freezed == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
+as String,balance: null == balance ? _self.balance : balance // ignore: cast_nullable_to_non_nullable
+as int,accountNumber: freezed == accountNumber ? _self.accountNumber : accountNumber // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

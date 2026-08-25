@@ -3,6 +3,7 @@ import 'package:bank/service/app_router.dart';
 import 'package:bank/service/auth_service.dart';
 import 'package:bank/service/token_storage.dart';
 import 'package:bank/service/user_service.dart';
+import 'package:bank/util/colors.dart';
 import 'package:get_it/get_it.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,7 +39,19 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: router,
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: pureYellow),
+        useMaterial3: true,
+        cardTheme: CardThemeData(
+          color: appbgcolor,
+          elevation: 2.0,
+          margin: EdgeInsets.all(5),
+        ),
+        textTheme: TextTheme(bodyLarge: TextStyle(color: black)),
+        filledButtonTheme: FilledButtonThemeData(
+          style: ButtonStyle(backgroundColor: .all(colorPrimaryDark)),
+        ),
+      ),
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:bank/main.dart';
 import 'package:bank/service/auth_service.dart';
 import 'package:bank/service/user_service.dart';
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyAccount extends StatefulWidget {
@@ -66,11 +67,16 @@ class _MyAccountState extends State<MyAccount> {
                           children: [
                             Icon(Icons.password),
                             SizedBox(width: 10),
-                            Text(
-                              "Change Password",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                            InkWell(
+                              onTap: () {
+                                context.pushNamed("update_password");
+                              },
+                              child: Text(
+                                "Change Password",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ],

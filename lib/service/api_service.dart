@@ -1,6 +1,7 @@
 import 'package:bank/service/token_storage.dart';
 import 'package:bank/ui/auth/interceptor/auth_interceptor.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 class ApiService {
   final apiUrl = "https://lala-superaerial-jannet.ngrok-free.dev/api";
@@ -25,7 +26,9 @@ class ApiService {
 
   Future<dynamic> healthCheck() async {
     final response = await client.get('/health');
-    print(response.data);
+    if (kDebugMode) {
+      print(response.data);
+    }
     return response.data;
   }
 
@@ -38,5 +41,19 @@ class ApiService {
 
   Future<Response> getProfile() async {
     return await client.get('$apiUrl/profile');
+  }
+
+  Future<Response> updatePassword(
+    String password,
+    String confirmPassword,
+  ) async {
+    return await client.post(
+      '$apiUrl/update-password',
+      data: {'password': password, 'confirmPassword': confirmPassword},
+    );
+  }
+
+  Future<Response> getTransactions() async {
+    return await client.get('$apiUrl/transactions');
   }
 }

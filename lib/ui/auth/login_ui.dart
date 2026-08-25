@@ -19,6 +19,7 @@ class _LoginUiState extends State<LoginUi> {
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final _showPassword = signal<bool>(false);
+  final submitting = signal(false);
 
   @override
   void dispose() {
@@ -56,7 +57,7 @@ class _LoginUiState extends State<LoginUi> {
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  border: OutlineInputBorder(),
+                  border: OutlineInputBorder(borderRadius: .all(.circular(20))),
                   hintText: "Email",
                 ),
               ),
@@ -69,7 +70,9 @@ class _LoginUiState extends State<LoginUi> {
                     obscureText: !_showPassword.value,
                     keyboardType: TextInputType.visiblePassword,
                     decoration: InputDecoration(
-                      border: OutlineInputBorder(),
+                      border: OutlineInputBorder(
+                        borderRadius: .all(.circular(20)),
+                      ),
                       hintText: "Password",
                       suffixIcon: IconButton(
                         onPressed: () {
@@ -88,6 +91,7 @@ class _LoginUiState extends State<LoginUi> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   InkWell(
+                    onTap: () => context.pushNamed("forgot_password"),
                     child: Text(
                       "Forgot Password?",
                       style: TextStyle(
@@ -99,18 +103,27 @@ class _LoginUiState extends State<LoginUi> {
                 ],
               ),
               SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: () {
-                    _login();
-                  },
-                  style: ButtonStyle(),
-                  child: Text(
-                    "Sign In",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ),
+              SignalBuilder(
+                builder: (context) {
+                  return SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: submitting.value
+                          ? null
+                          : () {
+                              _login();
+                            },
+                      style: ButtonStyle(),
+                      child: Text(
+                        "Sign In",
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
 
               SizedBox(height: 20),
@@ -120,11 +133,9 @@ class _LoginUiState extends State<LoginUi> {
                   SizedBox(width: 5),
 
                   Text("Don't have an account?"),
-                  SizedBox(width: 5),
-                  InkWell(
-                    onTap: () {
-                      context.goNamed("signup");
-                    },
+                  SizedBox(width: 10),
+                  GestureDetector(
+                    onTap: () => context.goNamed("signup"),
                     child: Text(
                       "Sign Up",
                       style: TextStyle(
@@ -143,6 +154,7 @@ class _LoginUiState extends State<LoginUi> {
   }
 
   Future<void> _login() async {
+    submitting.value = true;
     if (emailController.text.isEmpty || passwordController.text.isEmpty) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text("Please fill in all fields")));
@@ -163,10 +175,10 @@ class _LoginUiState extends State<LoginUi> {
       if (e.response?.statusCode == 401) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text("Invalid credentials")));
-        print("Error: Invalid credentials");
-
         return;
       }
+    } finally {
+      submitting.value = false;
     }
   }
 }

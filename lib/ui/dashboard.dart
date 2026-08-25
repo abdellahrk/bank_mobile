@@ -1,6 +1,7 @@
 import 'package:bank/main.dart';
 import 'package:bank/service/api_service.dart';
 import 'package:bank/service/user_service.dart';
+import 'package:bank/util/colors.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals/signals_flutter.dart';
@@ -23,6 +24,7 @@ class _DashboardState extends State<Dashboard> {
     await Future.wait([
       getIt<ApiService>().healthCheck(),
       getIt<UserService>().getProfile(),
+      getIt<UserService>().getTransactions(),
     ]);
   }
 
@@ -41,6 +43,12 @@ class _DashboardState extends State<Dashboard> {
                   children: [
                     SignalBuilder(
                       builder: (context) {
+                        if (getIt<UserService>().loading.value) {
+                          return Text("Loading...");
+                        }
+                        if (getIt<UserService>().profile.value == null) {
+                          return Text("Loading...");
+                        }
                         return Row(
                           children: [
                             CircleAvatar(),
@@ -67,7 +75,11 @@ class _DashboardState extends State<Dashboard> {
                 SizedBox(height: 10),
                 Text(
                   "Hello,",
-                  style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 35,
+                    fontWeight: FontWeight.bold,
+                    color: colorPrimary,
+                  ),
                 ),
                 SignalBuilder(
                   builder: (context) {
@@ -78,6 +90,7 @@ class _DashboardState extends State<Dashboard> {
                       style: TextStyle(
                         fontSize: 35,
                         fontWeight: FontWeight.bold,
+                        color: colorPrimary,
                       ),
                     );
                   },
@@ -88,14 +101,26 @@ class _DashboardState extends State<Dashboard> {
                     children: [
                       Text(
                         "Total Balance",
-                        style: TextStyle(fontSize: 15, fontFamily: "Roboto"),
-                      ),
-                      Text(
-                        "\$12,000",
                         style: TextStyle(
-                          fontSize: 45,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                          fontFamily: "Roboto",
+                          color: colorPrimary,
                         ),
+                      ),
+                      SignalBuilder(
+                        builder: (context) {
+                          if (getIt<UserService>().loading.value) {
+                            return Text("Loading...");
+                          }
+                          return Text(
+                            "\$ ${getIt<UserService>().profile.value!.balance}",
+                            style: TextStyle(
+                              fontSize: 45,
+                              fontWeight: FontWeight.bold,
+                              color: colorPrimary,
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
@@ -124,6 +149,41 @@ class _DashboardState extends State<Dashboard> {
                   ],
                 ),
                 for (int i = 0; i < 3; i++) _transactionCard(),
+                SizedBox(height: 20),
+                SizedBox(
+                  height: 100,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    shrinkWrap: true,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Card(
+                        semanticContainer: true,
+                        clipBehavior: Clip.antiAlias,
+                        child: Padding(
+                          padding: EdgeInsets.all(10),
+                          child: Column(
+                            mainAxisSize: .min,
+                            children: [
+                              Icon(Icons.credit_card),
+                              SizedBox(height: 10),
+                              Text(
+                                "Credit Card",
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: colorPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                    separatorBuilder: (BuildContext context, int index) {
+                      return SizedBox(width: 10);
+                    },
+                    itemCount: 4,
+                  ),
+                ),
               ],
             ),
           ),
@@ -138,20 +198,22 @@ Widget quickLinks() {
     mainAxisAlignment: MainAxisAlignment.spaceAround,
     children: [
       Card(
+        color: pureYellow,
         elevation: 2.0,
         margin: EdgeInsets.all(5),
         child: Padding(
           padding: const EdgeInsets.all(10.0),
           child: Row(
             children: [
-              Icon(Icons.money),
+              Icon(Icons.money, color: pureGreen),
               SizedBox(width: 5),
-              Text("Top up", style: TextStyle(fontSize: 17)),
+              Text("Top up", style: TextStyle(fontSize: 17, color: black)),
             ],
           ),
         ),
       ),
       Card(
+        color: pureYellow,
         elevation: 2.0,
         margin: EdgeInsets.all(5),
         child: Padding(
@@ -166,6 +228,7 @@ Widget quickLinks() {
         ),
       ),
       Card(
+        color: pureYellow,
         elevation: 2.0,
         margin: EdgeInsets.all(5),
         child: Padding(
@@ -185,6 +248,8 @@ Widget quickLinks() {
 
 Widget _transactionCard() {
   return Card(
+    color: colorPrimary,
+    borderOnForeground: true,
     elevation: 2.0,
     margin: EdgeInsets.all(5),
     child: Padding(
@@ -199,11 +264,14 @@ Widget _transactionCard() {
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [Text("Money Transfer"), Text("22, Aug 2026")],
+                children: [
+                  Text("Money Transfer", style: TextStyle(color: white)),
+                  Text("22, Aug 2026", style: TextStyle(color: white)),
+                ],
               ),
             ],
           ),
-          Text("\$12,000"),
+          Text("\$12,000", style: TextStyle(color: white)),
         ],
       ),
     ),

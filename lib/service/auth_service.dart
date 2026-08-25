@@ -39,4 +39,13 @@ class AuthService {
       loading.value = false;
     }
   }
+
+  Future<void> updatePassword(String password, String confirmPassword) async {
+    loading.value = true;
+    try {
+      await apiService.updatePassword(password, confirmPassword);
+    } finally {
+      loading.value = false;
+    }
+  }
 }
